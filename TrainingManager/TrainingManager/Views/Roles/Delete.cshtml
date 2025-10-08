@@ -1,0 +1,63 @@
+﻿@model TrainingManager.Domain.Entities.Rol
+
+@{
+    ViewData["Title"] = "Eliminar Rol";
+    bool hasRelatedItems = ViewData["HasRelatedItems"] != null && (bool)ViewData["HasRelatedItems"];
+}
+
+<div class="container-fluid">
+    <h1 class="mt-4">Eliminar Rol</h1>
+   
+
+    <div class="card mb-4">
+        <div class="card-header">
+            <i class="fas fa-exclamation-triangle me-1"></i> Confirmación
+        </div>
+        <div class="card-body">
+            @if (hasRelatedItems)
+            {
+                <div class="alert alert-danger">
+                    <h5><i class="fas fa-ban"></i> No se puede eliminar este rol</h5>
+                    <p>Este rol tiene capacitaciones asociadas. Debe eliminar o reasignar esas capacitaciones primero.</p>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-warning">
+                    <h5><i class="fas fa-exclamation-triangle"></i> Advertencia</h5>
+                    <p>¿Está seguro de que desea eliminar este rol? Esta acción no se puede deshacer.</p>
+                </div>
+            }
+
+            <dl class="row">
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Nombre)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Nombre)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Descripcion)</dt>
+                <dd class="col-sm-9">@(String.IsNullOrEmpty(Model.Descripcion) ? "No disponible" : Model.Descripcion)</dd>
+            </dl>
+
+            <div class="mt-3">
+                @if (!hasRelatedItems)
+                {
+                    <form asp-action="Delete" method="post">
+                        <input type="hidden" asp-for="RolID" />
+                        <button type="submit" class="btn-modern btn-danger">
+                            <i class="fas fa-trash"></i> Eliminar
+                        </button>
+                        <a asp-action="Index" class="btn-modern btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Volver
+                        </a>
+                    </form>
+                }
+                else
+                {
+                    <a asp-action="Index" class="btn-modern btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Volver
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+

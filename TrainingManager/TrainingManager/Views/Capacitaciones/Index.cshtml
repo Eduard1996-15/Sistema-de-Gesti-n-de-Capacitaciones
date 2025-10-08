@@ -1,0 +1,488 @@
+﻿@model IEnumerable<TrainingManager.Domain.Entities.Capacitacion>
+
+@{
+    ViewData["Title"] = "Capacitaciones";
+    Layout = "_Layout";
+}
+
+<div class="capacitaciones-section animate-fade-in">
+    <div class="page-header">
+        <h2><i class="fas fa-graduation-cap"></i> Gestión de Capacitaciones</h2>
+        <p class="text-muted">Administre todas las capacitaciones del sistema</p>
+    </div>
+
+    <div class="action-bar">
+        <a asp-action="Create" id="add-capacitacion-btn" class="btn-modern btn-primary">
+            <i class="fas fa-plus"></i> Nueva Capacitación
+        </a>
+        <a href="#" id="exportarCapacitaciones" class="btn-modern btn-success">
+            <i class="fas fa-file-excel"></i> Exportar a Excel
+        </a>
+
+
+        <div class="inline-filters">
+            <div class="form-group">
+                <label for="search-capacitaciones" class="form-label">Buscar</label>
+                <div class="search-bar">
+                    <i class="fas fa-search search-icon"></i>     
+                    <input type="text" id="search-capacitaciones" class="form-control search-input" placeholder="Buscar por funcionario, tipo o capacitador...">
+                </div>
+            </div>
+
+            <!-- Filtro por Tipo -->
+            <div class="form-group">
+                <label for="filter-tipo" class="form-label">Tipo</label>
+                <select id="filter-tipo" class="form-control">
+                    <option value="todos">Todos los tipos</option>
+                    @if (ViewBag.TiposCapacitacion != null)
+                    {
+                        foreach (var tipo in ViewBag.TiposCapacitacion)
+                        {
+                            <option value="@tipo.Value">@tipo.Text</option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <!-- Filtro por Estado -->
+            <div class="form-group">
+                <label for="filter-estado" class="form-label">Estado</label>
+                <select id="filter-estado" class="form-control">
+                    <option value="todos">Todos los estados</option>
+                    <option value="Programada">Programada</option>
+                    <option value="Pendiente">Pendiente</option>
+                    <option value="En Curso">En Curso</option>
+                    <option value="Completada">Completada</option>
+                    <option value="Cancelada">Cancelada</option>
+                    <option value="Falta Resolución">Falta Resolución</option>
+                </select>
+            </div>
+
+            <!-- Filtro por Capacitador -->
+            <div class="form-group">
+                <label for="filter-capacitador" class="form-label">Capacitador</label>                <select id="filter-capacitador" class="form-control">
+                    <option value="todos">Todos los capacitadores</option>
+                    @if (ViewBag.Capacitadores != null)
+                    {
+                        foreach (var capacitador in ViewBag.Capacitadores)
+                        {
+                            <option value="@capacitador.Value">@capacitador.Text</option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <!-- Filtro por Rol -->
+            <div class="form-group">
+                <label for="filter-rol" class="form-label">Rol</label>                <select id="filter-rol" class="form-control">
+                    <option value="todos">Todos los roles</option>
+                    @if (ViewBag.Roles != null)
+                    {
+                        foreach (var rol in ViewBag.Roles)
+                        {
+                            <option value="@rol.Value">@rol.Text</option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <!-- Filtro por Tiene ensinare -->
+            <div class="form-group">
+                <label for="filter-Ensinare" class="form-label">Tiene Ensinare ?</label>               
+                <select id="filter-Ensinare" class="form-control">
+                    <option value="todos">Todos</option>
+                    <option value="SI">SI</option>
+                    <option value="NO">NO</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <button type="button" class="btn-modern btn-secondary" onclick="resetFilters()">
+                    <i class="fas fa-sync-alt"></i> Limpiar filtros
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover" id="capacitacionesTable">
+                    <thead>
+                        <tr>
+                            <th>Funcionarios</th>
+                            <th>Tipo</th>
+                            <th>Capacitador</th>
+                            <th>Modalidad</th>
+                            <th>Fecha Inicio</th>
+                            <th>Horas</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var item in Model)
+                            {
+
+
+                                <tr class="capacitacion-row"
+                                    data-capacitacion-id="@item.CapacitacionID"
+                                    data-tipo="@item.TipoCapacitacionID"
+                                    data-estado="@item.Estado"
+                                    data-capacitador="@(item.CapacitadorID ?? 0)"
+                                    data-rol="@(item.RolID ?? 0)"
+                                    data-Ensinare="@item.NumeroSemana"
+                                >
+
+                                    <td>
+                                        @if (item.CapacitacionesFuncionarios != null && item.CapacitacionesFuncionarios.Any())
+                                        {
+                                            <span>@item.CapacitacionesFuncionarios.Count funcionario(s)</span>
+                                            <a asp-action="Funcionarios" asp-route-id="@item.CapacitacionID" class="btn-modern btn-sm btn-primary" title="Ver Funcionarios">
+                                                <i class="fas fa-users"></i>
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <span>Sin asignar</span>
+                                        }
+                                    </td>
+                                    <td>@(item.TipoCapacitacion.Nombre)</td>
+                                    <td>@(item.Capacitador?.Nombre ?? "No asignado")</td>
+                                    <td>@(item.Modalidad?.Nombre ?? "Presencial")</td>
+                                    <td>
+                                        @(item.FechaInicio.HasValue
+                                            ? item.FechaInicio.Value.Date.ToString("dd/MM/yyyy")
+                                            : "Sin fecha")
+                                    </td>
+                                    <td>@item.CantHoras.ToString()</td>
+                                    <td>
+                                        <span class="status-badge status-@item.Estado.ToLower().Replace(" ", "-")">
+                                            @item.Estado
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <a asp-action="Details" asp-route-id="@item.CapacitacionID"
+                                               class="btn-modern btn-sm btn-primary" title="Ver Detalles">
+                                                <i class="fas fa-info-circle"></i>
+                                            </a>
+                                            <a asp-action="Edit" asp-route-id="@item.CapacitacionID"
+                                               class="btn-modern btn-sm btn-primary" title="Editar">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <a asp-action="Delete" asp-route-id="@item.CapacitacionID"
+                                               class="btn-modern btn-sm btn-danger" title="Eliminar"
+                                               onclick="return confirmDelete(event, '@item.TipoCapacitacion.Nombre')">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="8" class="text-center">No hay capacitaciones registradas</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+<style>
+    .page-header {
+        margin-bottom: 2rem;
+        padding: 1rem 0;
+        border-bottom: 1px solid #e0e0e0;
+    }
+
+        .page-header h2 {
+            color: #2c3e50;
+            margin: 0;
+            font-size: 1.8rem;
+        }
+
+        .page-header .text-muted {
+            margin-top: 0.5rem;
+            font-size: 1rem;
+        }
+
+    .action-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 1.5rem;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .search-bar {
+        position: relative;
+        min-width: 250px;
+    }
+
+    .search-icon {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #6c757d;
+    }
+
+    .search-input {
+        padding-left: 2.5rem !important;
+    }
+
+    .table-hover {
+        border-collapse: separate;
+        border-spacing: 0;
+        width: 100%;
+        background: #fff;
+        box-shadow: 0 2px 8px rgba(44,62,80,0.04);
+    }
+
+        .table-hover th, .table-hover td {
+            border: 1px solid #e0e0e0;
+            padding: 0.75rem 1rem;
+            vertical-align: middle;
+            text-align: left;
+        }
+
+        .table-hover thead th {
+            background: #f8f9fa;
+            font-weight: bold;
+            color: #2c3e50;
+            position: sticky;
+            top: 0;
+            z-index: 2;
+        }
+
+        .table-hover tbody tr:nth-child(even) {
+            background: #f4f6fa;
+        }
+
+        .table-hover tbody tr:hover {
+            background: #eaf1fb;
+        }
+
+    .status-badge {
+        padding: 0.4rem 0.8rem;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        display: inline-block;
+        letter-spacing: 0.5px;
+        min-width: 110px;
+        text-align: center;
+        box-shadow: 0 1px 2px rgba(44,62,80,0.06);
+    }
+
+    .status-programada {
+        background-color: #e3e7ff;
+        color: #2c3e50;
+        border: 1px solid #b2bfff;
+    }
+
+    .status-pendiente {
+        background-color: #e3e7ff;
+        color: #2c3e50;
+        border: 1px solid #b2bfff;
+    }
+
+    .status-en {
+        background-color: #cce5ff;
+        color: #004085;
+        border: 1px solid #99cfff;
+    }
+
+    .status-en-curso {
+        background-color: #cce5ff;
+        color: #004085;
+        border: 1px solid #99cfff;
+    }
+
+    .status-completada {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #b7e0c3;
+    }
+
+    .status-cancelada {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+
+    .action-buttons a {
+        margin-right: 0.3rem;
+    }
+
+        .action-buttons a:last-child {
+            margin-right: 0;
+        }
+
+    .table-responsive {
+        overflow-x: auto;
+    }
+
+    .capacitacion-row td {
+        white-space: nowrap;
+    }
+
+    @@media (max-width: 992px) {
+        .action-bar {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .inline-filters {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .table-hover th, .table-hover td {
+            padding: 0.5rem 0.5rem;
+        }
+    }
+
+    #filter-Ensinare {
+        width: auto;
+        max-width: 120px;
+        padding: 2px 5px;
+        font-size: 0.9rem;
+        height: 30px;
+        line-height: 1.2;
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+    }
+</style>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    // Inicializar popovers
+                    $(function () {
+                        $('[data-toggle="popover"]').popover({
+                            trigger: 'hover',
+                            placement: 'top',
+                            html: true
+                        });
+                    });
+
+                    // Animación inicial
+                    const rows = document.querySelectorAll('.capacitacion-row');
+                    rows.forEach((row, index) => {
+                        row.style.animation = `fadeIn 0.3s ease forwards ${index * 0.05}s`;
+                    });
+
+                    // Configurar event listeners para filtros
+                    document.getElementById('search-capacitaciones').addEventListener('keyup', filterTable);
+                    document.getElementById('filter-tipo').addEventListener('change', filterTable);
+                    document.getElementById('filter-estado').addEventListener('change', filterTable);
+                    document.getElementById('filter-capacitador').addEventListener('change', filterTable);
+                    document.getElementById('filter-rol').addEventListener('change', filterTable);
+                    document.getElementById('filter-Ensinare').addEventListener('change', filterTable);
+
+           // Configurar exportación
+            document.getElementById('exportarCapacitaciones').addEventListener('click', function(event) {
+            event.preventDefault();
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = '@Url.Action("ExportarCapacitaciones", "Capacitaciones")';
+
+            // Obtener solo las filas visibles actualmente
+            const visibleRows = Array.from(document.querySelectorAll('.capacitacion-row'))
+                .filter(row => row.style.display !== 'none');
+
+            // Extraer los IDs de las filas visibles usando data-capacitacion-id
+            const visibleIds = visibleRows.map(row => {
+                return row.getAttribute('data-capacitacion-id');
+            }).filter(id => id !== null);
+
+            // Agregar los IDs visibles al formulario
+            visibleIds.forEach(id => {
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = 'capacitacionesIds';
+                input.value = id;
+                form.appendChild(input);
+            });
+
+            // Verificar si hay capacitaciones para exportar
+            if (visibleIds.length === 0) {
+                alert('No hay capacitaciones para exportar con los filtros actuales.');
+                return;
+            }
+
+            document.body.appendChild(form);
+            form.submit();
+        });
+
+
+                });
+
+                        function filterTable() {
+            const searchText = document.getElementById('search-capacitaciones').value.toLowerCase();
+            const tipoFilter = document.getElementById('filter-tipo').value;
+            const estadoFilter = document.getElementById('filter-estado').value;
+            const capacitadorFilter = document.getElementById('filter-capacitador').value;
+            const rolFilter = document.getElementById('filter-rol').value;
+            const EnsinareFilter = document.getElementById('filter-Ensinare').value;
+
+            const rows = document.querySelectorAll('.capacitacion-row');
+
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                const tipo = row.getAttribute('data-tipo');
+                const estado = row.getAttribute('data-estado');
+                const capacitador = row.getAttribute('data-capacitador');
+                const rol = row.getAttribute('data-rol');
+                const Ensinare = row.getAttribute('data-Ensinare') === '1';
+
+                const matchesSearch = text.includes(searchText);
+                const matchesTipo = tipoFilter === 'todos' || tipo === tipoFilter;
+                const matchesEstado = estadoFilter === 'todos' || estado === estadoFilter;
+                const matchesCapacitador = capacitadorFilter === 'todos' || capacitador === capacitadorFilter;
+                const matchesRol = rolFilter === 'todos' || rol === rolFilter;
+
+                // Modificación para manejar correctamente el filtro de Ensinare
+                const matchesEnsinare =
+                    EnsinareFilter === 'todos' ||
+                    (EnsinareFilter === 'SI' && Ensinare) ||
+                    (EnsinareFilter === 'NO' && !Ensinare);
+
+                row.style.display = matchesSearch && matchesTipo && matchesEstado &&
+                                  matchesCapacitador && matchesRol && matchesEnsinare ? '' : 'none';
+            });
+        }
+
+
+                function resetFilters() {
+                    document.getElementById('search-capacitaciones').value = '';
+                    document.getElementById('filter-tipo').value = 'todos';
+                    document.getElementById('filter-estado').value = 'todos';
+                    document.getElementById('filter-capacitador').value = 'todos';
+                    document.getElementById('filter-rol').value = 'todos';
+                    document.getElementById('filter-Ensinare').value = 'todos';
+                    filterTable();
+                }
+
+                function confirmDelete(event, nombre) {
+                    if (!confirm(`¿Está seguro que desea eliminar la capacitación "${nombre}"?`)) {
+                        event.preventDefault();
+                        return false;
+                    }
+                    return true;
+                }
+    </script>
+}

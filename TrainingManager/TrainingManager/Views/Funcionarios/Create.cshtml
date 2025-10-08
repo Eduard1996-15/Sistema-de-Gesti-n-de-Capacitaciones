@@ -1,0 +1,320 @@
+﻿@model TrainingManager.Domain.Entities.Funcionario
+
+@{
+    ViewData["Title"] = "Crear Funcionario";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-user-plus me-2"></i> Crear Nuevo Funcionario
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <div class="row">
+
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="Cedula" class="form-label">Cédula</label>
+                                    <input asp-for="Cedula" class="form-control" />
+                                    <span asp-validation-for="Cedula" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="Nombre" class="form-label">Nombre</label>
+                                    <input asp-for="Nombre" class="form-control" />
+                                    <span asp-validation-for="Nombre" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="Apellido" class="form-label">Apellido</label>
+                                    <input asp-for="Apellido" class="form-control" />
+                                    <span asp-validation-for="Apellido" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                 <div class="form-group mb-3">
+                                    <label asp-for="Jerarquia" class="form-label">Jerarquia</label>
+                                    <select asp-for="Jerarquia" class="form-select">
+                                        <option value="Juez">Juez</option>
+                                        <option value="Fiscal">Fiscal</option>
+                                        <option value="Agente">Agente</option>
+                                        <option value="Cabo">Cabo</option>
+                                        <option value="Sargento">Sargento</option>
+                                        <option value="Sub Of. Mayor">Sub Of. Mayor</option>
+                                        <option value="Of. Ayudante">Of. Ayudante</option>
+                                        <option value="Of. Principal">Of. Principal</option>
+                                        <option value="Sub Crio.">Sub Crio.</option>
+                                        <option value="Comisario">Comisario</option>
+                                        <option value="Comisaro Mayor">Comisaro Mayor</option>
+                                        <option value="Comisaro General">Comisaro General</option>
+                                    </select>
+                                    <span asp-validation-for="Jerarquia" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="Dependencia" class="form-label">Dependencia</label>
+                                    <input asp-for="Dependencia" class="form-control" />
+                                    <span asp-validation-for="Dependencia" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="CorreoElectronico" class="form-label">Correo Electrónico</label>
+                                    <input asp-for="CorreoElectronico" class="form-control" />
+                                    <span asp-validation-for="CorreoElectronico" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="Telefono" class="form-label">Teléfono</label>
+                                    <input asp-for="Telefono" class="form-control" />
+                                    <span asp-validation-for="Telefono" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="FechaIngreso" class="form-label">Fecha de Ingreso</label>
+                                    <input asp-for="FechaIngreso" class="form-control" type="date" />
+                                    <span asp-validation-for="FechaIngreso" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Nuevos campos agregados -->
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="TieneEnsinare" class="form-label">Tiene Ensinare</label>
+                                    <div class="form-check form-switch">
+                                        <input asp-for="TieneEnsinare" class="form-check-input" type="checkbox" role="switch" />
+                                        <label class="form-check-label" asp-for="TieneEnsinare">
+                                            Tiene Ensinare
+                                        </label>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group mb-3">
+                                    <label asp-for="FechacreacionSAIL" class="form-label">Fecha Creación SAIL</label>
+                                    <input asp-for="FechacreacionSAIL" class="form-control" type="date" />
+                                    <span asp-validation-for="FechacreacionSAIL" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group mb-3">
+                                    <label asp-for="FechacreacionI2" class="form-label">Fecha Creación I2</label>
+                                    <input asp-for="FechacreacionI2" class="form-control" type="date" />
+                                    <span asp-validation-for="FechacreacionI2" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group mb-3">
+                                    <label asp-for="FechacreacionGuardian" class="form-label">Fecha Creación Guardian</label>
+                                    <input asp-for="FechacreacionGuardian" class="form-control" type="date" />
+                                    <span asp-validation-for="FechacreacionGuardian" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="Observaciones" class="control-label"></label>
+                                    <textarea asp-for="Observaciones" class="form-control" rows="3"></textarea>
+                                    <span asp-validation-for="Observaciones" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <!-- SAIL -->
+                            <div class="col-md-4">
+                                <div class="form-group mb-3">
+                                    <label asp-for="FechaCapacitacionSAIL" class="form-label">Fecha capacitación SAIL</label>
+                                    <input asp-for="FechaCapacitacionSAIL" class="form-control" type="date" />
+                                    <span asp-validation-for="FechaCapacitacionSAIL" class="text-danger"></span>
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label asp-for="EstadoCapacitacionSAIL" class="form-label">Estado capacitación SAIL</label>
+                                    <select asp-for="EstadoCapacitacionSAIL" class="form-select">
+                                        <option value="No Requiere">No Requiere</option>
+                                        <option value="Pendiente">Pendiente</option>
+                                        <option value="Completada">Completada</option>
+                                        <option value="Programada">Programada</option>
+                                        <option value="Cancelada">Cancelada</option>
+                                        <option value="En Curso">En Curso</option>
+                                    </select>
+                                    <span asp-validation-for="EstadoCapacitacionSAIL" class="text-danger"></span>
+                                </div>
+                                
+                            </div>
+
+                            <!-- I2 -->
+                            <div class="col-md-4">
+                                <div class="form-group mb-3">
+                                    <label asp-for="FechaCapacitacionI2" class="form-label">Fecha capacitación I2</label>
+                                    <input asp-for="FechaCapacitacionI2" class="form-control" type="date" />
+                                    <span asp-validation-for="FechaCapacitacionI2" class="text-danger"></span>
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label asp-for="EstadoCapacitacionI2" class="form-label">Estado capacitación I2</label>
+                                    <select asp-for="EstadoCapacitacionI2" class="form-select">
+                                        <option value="No Requiere">No Requiere</option>
+                                        <option value="Pendiente">Pendiente</option>
+                                        <option value="Completada">Completada</option>
+                                        <option value="Programada">Programada</option>
+                                        <option value="Cancelada">Cancelada</option>
+                                        <option value="En Curso">En Curso</option>
+                                    </select>
+                                    <span asp-validation-for="EstadoCapacitacionI2" class="text-danger"></span>
+                                </div>
+                               
+                            </div>
+
+                            <!-- Guardian -->
+                            <div class="col-md-4">
+                                <div class="form-group mb-3">
+                                    <label asp-for="FechaCapacitacionGuardian" class="form-label">Fecha capacitación Guardian</label>
+                                    <input asp-for="FechaCapacitacionGuardian" class="form-control" type="date" />
+                                    <span asp-validation-for="FechaCapacitacionGuardian" class="text-danger"></span>
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label asp-for="EstadoCapacitacionGuardian" class="form-label">Estado capacitación Guardian</label>
+                                    <select asp-for="EstadoCapacitacionGuardian" class="form-select">
+                                        <option value="No Requiere">No Requiere</option>
+                                        <option value="Pendiente">Pendiente</option>
+                                        <option value="Completada">Completada</option>
+                                        <option value="Programada">Programada</option>
+                                        <option value="Cancelada">Cancelada</option>
+                                        <option value="En Curso">En Curso</option>
+                                    </select>
+                                    <span asp-validation-for="EstadoCapacitacionGuardian" class="text-danger"></span>
+                                </div>
+                                
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-2"></i>Guardar Funcionario
+                            </button>
+                            <a asp-action="Index" class="btn btn-secondary ms-2">
+                                <i class="fas fa-arrow-left me-2"></i>Cancelar
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card-header {
+        display: flex;
+        align-items: center;
+    }
+
+    select.form-control, select[multiple].form-control {
+        min-height: 60px;
+        font-size: 1.2rem;
+        padding: 10px 12px;
+        border-radius: 10px;
+        box-sizing: border-box;
+    }
+
+</style>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Lista de cédulas existentes
+            var cedulasExistentes = @Html.Raw(Json.Serialize(ViewBag.CedulasExistentes ?? new List<string>()));
+
+            // Función para validar cédula uruguaya
+            function validarCedulaUruguaya(cedula) {
+                // Solo números y longitud exacta
+                if (!/^\d{8}$/.test(cedula)) return false;
+
+                // Algoritmo de validación de dígito verificador
+                let suma = 0;
+                const serie = [2, 9, 8, 7, 6, 3, 4];
+
+                for (let i = 0; i < 7; i++) {
+                    suma += parseInt(cedula[i]) * serie[i];
+                }
+                //calculo del digito verificador
+                let digitoVerificador = (10 - (suma % 10)) % 10;
+                //parsear a entero
+                return parseInt(cedula[7]) === digitoVerificador;
+            }
+
+            // Validación en tiempo real
+            $('#Cedula').on('input', function() {
+                const $input = $(this);
+                const cedula = $input.val().trim();
+
+                // Limpiar errores previos
+                $input.removeClass('is-invalid');
+                $input.siblings('.text-danger').text('');
+
+                // Salir si no hay contenido
+                if (cedula.length === 0) return;
+
+                // Solo permitir números
+                const soloNumeros = cedula.replace(/\D/g, '');
+                $input.val(soloNumeros);
+
+                // Validaciones
+                if (soloNumeros.length > 8) {
+                    $input.val(soloNumeros.slice(0, 8));
+                }
+
+                // Validar formato y dígito verificador
+                if (soloNumeros.length === 8) {
+                    if (!validarCedulaUruguaya(soloNumeros)) {
+                        $input.addClass('is-invalid');
+                        $input.siblings('.text-danger').text('Cédula inválida');
+                        return;
+                    }
+
+                    // Verificar si la cédula ya existe
+                    if (cedulasExistentes.includes(soloNumeros)) {
+                        $input.addClass('is-invalid');
+                        $input.siblings('.text-danger').text('Esta cédula ya existe en el sistema');
+                    }
+                }
+            });
+
+            // Prevenir entrada de no números
+            $('#Cedula').on('keypress', function(e) {
+                // Permitir solo números
+                const char = String.fromCharCode(e.which);
+                if (!/^\d$/.test(char)) {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+}
+

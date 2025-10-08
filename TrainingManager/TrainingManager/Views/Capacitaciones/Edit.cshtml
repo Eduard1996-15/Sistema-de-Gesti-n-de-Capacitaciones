@@ -1,0 +1,553 @@
+﻿@model TrainingManager.Domain.Entities.Capacitacion
+@{
+    ViewData["Title"] = "Editar Capacitación";
+}
+
+<div class="modern-container">
+    <div class="glass-card">
+        <div class="card-header-modern">
+            <div class="header-icon">
+                <i class="fas fa-edit"></i>
+            </div>
+            <div class="header-text">
+                <h1>Editar Capacitación</h1>
+                <p>Actualice la información de la capacitación</p>
+            </div>
+        </div>
+
+        <form asp-action="Edit" class="modern-form">
+            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+            <input type="hidden" asp-for="CapacitacionID" />
+
+            <div class="tabs-container">
+                <div class="tabs-header">
+                    <button type="button" class="tab-button active" data-tab="tab-basic">
+                        <i class="fas fa-info-circle"></i> Información Básica
+                    </button>
+                    <button type="button" class="tab-button" data-tab="tab-schedule">
+                        <i class="fas fa-calendar-alt"></i> Programación
+                    </button>
+                </div>
+
+                <div class="tabs-content">
+                    <!-- Tab 1: Información Básica -->
+                    <div class="tab-pane active" id="tab-basic">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label asp-for="SolicitudID" class="control-label">
+                                    <i class="fas fa-file-alt"></i> Solicitud
+                                </label>
+                                <select asp-for="SolicitudID" class="form-control" asp-items="ViewBag.SolicitudID">
+                                    <option value="">-- Seleccione una solicitud --</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="Titulo" class="control-label">Título</label>
+                                <input asp-for="Titulo" class="form-control" required />
+                                <span asp-validation-for="Titulo" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="TipoCapacitacionID" class="control-label">
+                                    <i class="fas fa-tag"></i> Tipo de Capacitación
+                                </label>
+                                <select asp-for="TipoCapacitacionID" class="form-control" asp-items="ViewBag.TipoCapacitacionID" required id="tipoCapacitacionSelect">
+                                    <option value="">-- Seleccione un tipo --</option>
+                                </select>
+                                <span asp-validation-for="TipoCapacitacionID" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="CapacitadorID" class="control-label">
+                                    <i class="fas fa-chalkboard-teacher"></i> Capacitador
+                                </label>
+                                <select asp-for="CapacitadorID" class="form-control" asp-items="ViewBag.CapacitadorID">
+                                    <option value="">-- Seleccione un capacitador --</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="RolID" class="control-label">
+                                    <i class="fas fa-id-badge"></i> Rol
+                                </label>
+                                <select asp-for="RolID" class="form-control" asp-items="ViewBag.RolID" id="rolSelect">
+                                    <option value="">-- Seleccione un rol --</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group" style="grid-column: 1 / -1;">
+                                <label class="control-label">Funcionarios</label>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label class="control-label">Disponibles</label>
+                                        <input type="text" id="filterInput" class="form-control mb-2" placeholder="Buscar por nombre..." onkeyup="filterFunction()" />
+                                        <select id="funcionarioSelect" class="form-control" size="10">
+                                            @foreach (var f in ViewBag.Funcionarios as IEnumerable<SelectListItem>)
+                                            {
+                                                <option value="@f.Value">@f.Text</option>
+                                            }
+                                        </select>
+                                        <small class="form-text text-muted">Doble clic para agregar funcionario</small>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="control-label">Seleccionados</label>
+                                        <select id="funcionariosSeleccionados" class="form-control" size="10" multiple>
+                                        </select>
+                                        <small class="form-text text-muted">Doble clic para quitar funcionario</small>
+                                    </div>
+                                </div>
+                                <!-- Inputs hidden para enviar los IDs al controlador -->
+                                <div id="hiddenInputsContainer"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="EsRecapacitacion" class="control-label">Es Recapacitación ?</label>
+                                <div class="form-check form-switch">
+                                    <input asp-for="EsRecapacitacion" class="form-check-input" type="checkbox" role="switch" />
+                                </div>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label asp-for="Observaciones" class="control-label">Observaciones</label>
+                                <textarea asp-for="Observaciones" class="form-control" rows="3"></textarea>
+                                <span asp-validation-for="Observaciones" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Programación -->
+                    <div class="tab-pane" id="tab-schedule">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label asp-for="FechaInicio" class="control-label">
+                                    <i class="fas fa-calendar-plus"></i> Fecha de Inicio
+                                </label>
+                                <input asp-for="FechaInicio" type="date" class="form-control" />
+                                <span asp-validation-for="FechaInicio" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="FechaFinalizacion" class="control-label">
+                                    <i class="fas fa-calendar-check"></i> Fecha de Finalización
+                                </label>
+                                <input asp-for="FechaFinalizacion" type="date" class="form-control" />
+                                <span asp-validation-for="FechaFinalizacion" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="CantHoras" class="control-label">Cantidad de Horas</label>
+                                <input asp-for="CantHoras" class="form-control" />
+                                <span asp-validation-for="CantHoras" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="ModalidadID" class="control-label">
+                                    <i class="fas fa-id-badge"></i> Modalidad
+                                </label>
+                                <select asp-for="ModalidadID" class="form-control" asp-items="ViewBag.ModalidadID">
+                                    <option value="">-- Seleccione Modalidad --</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="DiasCursados" class="control-label">Días de espera</label>
+                                <input asp-for="DiasCursados" class="form-control" />
+                                <span asp-validation-for="DiasCursados" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="Estado" class="control-label">
+                                    <i class="fas fa-tasks"></i> Estado
+                                </label>
+                                <select asp-for="Estado" class="form-control">
+                                    <option value="Programada">Programada</option>
+                                    <option value="Pendiente">Pendiente</option>
+                                    <option value="En Curso">En Curso</option>
+                                    <option value="Completada">Completada</option>
+                                    <option value="Cancelada">Cancelada</option>
+                                    <option value="Falta Resolución">Falta Resolución</option>
+                                </select>
+                                <span asp-validation-for="Estado" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions-modern">
+                <button type="submit" class="btn-modern btn-primary">
+                    <i class="fas fa-save"></i> Guardar Cambios
+                </button>
+                <a asp-action="Index" class="btn-modern btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Volver
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        /* Estilos modernos para el formulario */
+        .modern-container {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .card-header-modern {
+            background: linear-gradient(135deg, var(--primary-color, #4776E6) 0%, var(--secondary-color, #8E54E9) 100%);
+            color: white;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            border-radius: 16px 16px 0 0;
+        }
+
+        .header-icon {
+            font-size: 2.5rem;
+            margin-right: 1.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            height: 70px;
+            width: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .header-text h1 {
+            margin: 0;
+            font-weight: 600;
+            font-size: 1.8rem;
+        }
+
+        .header-text p {
+            margin: 0.5rem 0 0;
+            opacity: 0.9;
+        }
+
+        .modern-form {
+            padding: 2rem;
+        }
+
+        /* Tabs de navegación */
+        .tabs-container {
+            margin-bottom: 2rem;
+        }
+
+        .tabs-header {
+            display: flex;
+            overflow-x: auto;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-button {
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            color: #555;
+            font-weight: 500;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+            .tab-button:hover {
+                color: var(--primary-color, #4776E6);
+            }
+
+            .tab-button.active {
+                color: var(--primary-color, #4776E6);
+            }
+
+                .tab-button.active::after {
+                    content: '';
+                    position: absolute;
+                    bottom: -1px;
+                    left: 0;
+                    width: 100%;
+                    height: 3px;
+                    background: var(--primary-color, #4776E6);
+                    border-radius: 3px 3px 0 0;
+                }
+
+            .tab-button i {
+                margin-right: 8px;
+            }
+
+        .tab-pane {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+            .tab-pane.active {
+                display: block;
+            }
+
+        /* Grid para formularios */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+            .form-grid > div[style="grid-column: 1 / -1;"] {
+                grid-column: 1 / -1;
+            }
+
+        /* Botones modernos */
+        .form-actions-modern {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-modern {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            min-width: 150px;
+            text-decoration: none;
+        }
+
+            .btn-modern i {
+                margin-right: 8px;
+            }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color, #4776E6) 0%, var(--secondary-color, #8E54E9) 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(71, 118, 230, 0.3);
+        }
+
+            .btn-primary:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 7px 20px rgba(71, 118, 230, 0.4);
+            }
+
+        .btn-secondary {
+            background: rgba(0, 0, 0, 0.05);
+            color: #333;
+        }
+
+            .btn-secondary:hover {
+                background: rgba(0, 0, 0, 0.1);
+            }
+
+        /* Animaciones */
+        @@keyframes fadeIn {
+            from
+
+        {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+
+        /* Estilos adicionales para mejorar los selects múltiples */
+        select[multiple] {
+            padding: 10px;
+        }
+
+        /* Mejora de estilos para campos requeridos */
+        .form-control:required {
+            border-left: 3px solid var(--primary-color, #4776E6);
+        }
+
+        /* Mejora de la visibilidad de los mensajes de error */
+        .text-danger {
+            display: block;
+            margin-top: 5px;
+            font-size: 0.85rem;
+        }
+
+        /* Estilos para los selects de funcionarios */
+        #funcionarioSelect, #funcionariosSeleccionados {
+            min-height: 200px;
+        }
+
+            #funcionarioSelect option:disabled {
+                background-color: #f0f0f0;
+                color: #999;
+            }
+    </style>
+}
+
+<script>
+    var funcionariosIniciales = [
+    @foreach (var cf in Model.CapacitacionesFuncionarios)
+    {
+        <text>{ value: "@cf.FuncionarioID", text: "@cf.Funcionario.Nombre - @cf.Funcionario.Cedula" },</text>
+    }
+    ];
+</script>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        // Función de filtrado
+        function filterFunction() {
+            var input = document.getElementById("filterInput");
+            var filter = input.value.toLowerCase();
+            var select = document.getElementById("funcionarioSelect");
+            var options = select.options;
+            for (var i = 0; i < options.length; i++) {
+                var txtValue = options[i].text.toLowerCase();
+                options[i].style.display = txtValue.includes(filter) ? "" : "none";
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // Inicialización de tabs
+            const tabs = document.querySelectorAll('.tab-button');
+            const tabPanes = document.querySelectorAll('.tab-pane');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function () {
+                    // Remover active de todos los tabs y panes
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tabPanes.forEach(p => p.classList.remove('active'));
+
+                    // Agregar active al tab clickeado y su pane correspondiente
+                    this.classList.add('active');
+                    const targetTab = this.getAttribute('data-tab');
+                    document.getElementById(targetTab).classList.add('active');
+                });
+            });
+
+            // Gestión de funcionarios
+            const selectDisponibles = document.getElementById('funcionarioSelect');
+            const selectSeleccionados = document.getElementById('funcionariosSeleccionados');
+            const hiddenContainer = document.getElementById('hiddenInputsContainer');
+            let funcionariosSeleccionados = typeof funcionariosIniciales !== 'undefined' ? [...funcionariosIniciales] : [];
+
+            function actualizarHiddenInputs() {
+                // Limpiar inputs existentes
+                hiddenContainer.innerHTML = '';
+
+                // Crear inputs hidden para cada funcionario seleccionado
+                funcionariosSeleccionados.forEach((funcionario, index) => {
+                    const input = document.createElement('input');
+                    input.type = 'hidden';
+                    input.name = 'funcionarioIDs';
+                    input.value = funcionario.value;
+                    hiddenContainer.appendChild(input);
+                });
+            }
+
+            function renderizarSelects() {
+                // Limpiar select de seleccionados
+                selectSeleccionados.innerHTML = '';
+
+                // Agregar funcionarios seleccionados
+                funcionariosSeleccionados.forEach(funcionario => {
+                    const option = document.createElement('option');
+                    option.value = funcionario.value;
+                    option.text = funcionario.text;
+                    selectSeleccionados.appendChild(option);
+                });
+
+                // Deshabilitar en el select de disponibles los ya seleccionados
+                Array.from(selectDisponibles.options).forEach(option => {
+                    const yaSeleccionado = funcionariosSeleccionados.some(f => f.value === option.value);
+                    option.disabled = yaSeleccionado;
+                    option.style.display = yaSeleccionado ? 'none' : '';
+                });
+
+                // Actualizar inputs hidden
+                actualizarHiddenInputs();
+            }
+
+            // Doble clic en disponibles para agregar
+            selectDisponibles.addEventListener('dblclick', function (e) {
+                if (e.target.tagName === 'OPTION' && !e.target.disabled) {
+                    const funcionario = {
+                        value: e.target.value,
+                        text: e.target.text
+                    };
+
+                    // Verificar que no esté ya seleccionado
+                    if (!funcionariosSeleccionados.some(f => f.value === funcionario.value)) {
+                        funcionariosSeleccionados.push(funcionario);
+                        renderizarSelects();
+                    }
+                }
+            });
+
+            // Doble clic en seleccionados para quitar
+            selectSeleccionados.addEventListener('dblclick', function (e) {
+                if (e.target.tagName === 'OPTION') {
+                    funcionariosSeleccionados = funcionariosSeleccionados.filter(f => f.value !== e.target.value);
+                    renderizarSelects();
+                }
+            });
+
+            // Renderizar estado inicial
+            renderizarSelects();
+
+            // Filtrado dinámico de roles según el tipo de capacitación
+            const tipoCapSelect = document.getElementById('tipoCapacitacionSelect');
+            const rolSelect = document.getElementById('rolSelect');
+            const allRoles = Array.from(rolSelect.options);
+
+            function filterRoles() {
+                const tipoCap = tipoCapSelect.options[tipoCapSelect.selectedIndex]?.text.trim().toLowerCase() || '';
+                let allowedRoles = [];
+
+                if (tipoCap === 'sail') {
+                    allowedRoles = ['Policia', 'Juez', 'policiaa', 'Fiscal'];
+                } else if (tipoCap === 'ibmi2') {
+                    allowedRoles = ['Policia', 'Usuario I2'];
+                } else if (tipoCap === 'guardian' || tipoCap === 'guardian web') {
+                    allowedRoles = ['Operador', 'Analista', 'Administrador'];
+                } else {
+                    allowedRoles = allRoles.map(opt => opt.text.trim());
+                }
+
+                // Limpiar y agregar solo los roles permitidos
+                rolSelect.innerHTML = '';
+                allRoles.forEach(opt => {
+                    if (allowedRoles.includes(opt.text.trim()) || opt.value === '') {
+                        rolSelect.appendChild(opt.cloneNode(true));
+                    }
+                });
+            }
+
+            tipoCapSelect.addEventListener('change', filterRoles);
+            filterRoles(); // Ejecutar al cargar la página
+        });
+    </script>
+}

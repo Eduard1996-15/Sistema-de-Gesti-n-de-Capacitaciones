@@ -1,0 +1,77 @@
+﻿@model IEnumerable<TrainingManager.Domain.Entities.Solicitud>
+
+@{
+    ViewData["Title"] = "Solicitudes";
+}
+
+<div class="container-fluid px-4">
+    <h1 class="mt-4">Solicitudes</h1>
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <div>
+                <i class="fas fa-table me-1"></i>
+                Lista de Solicitudes
+            </div>
+            <a asp-action="Create" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Nueva Solicitud
+            </a>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover" id="solicitudesTable">
+                    <thead class="table-light">
+                        <tr>
+                            <th>@Html.DisplayNameFor(model => model.FechaSolicitud)</th>
+                            <th>@Html.DisplayNameFor(model => model.AsuntoCorreo)</th>
+                            <th>@Html.DisplayNameFor(model => model.Estado)</th>
+                            <th>@Html.DisplayNameFor(model => model.Funcionario)</th>
+                            <th style="min-width: 150px;">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@Html.DisplayFor(modelItem => item.FechaSolicitud)</td>
+                                <td>@Html.DisplayFor(modelItem => item.AsuntoCorreo)</td>
+                                <td>
+                                    <span class="badge bg-@(item.Estado == "Pendiente" ? "warning" :
+                                                         item.Estado == "Aprobada" ? "success" :
+                                                         item.Estado == "Denegada" ? "danger" : "primary")">
+                                        @item.Estado
+                                    </span>
+                                </td>
+                                <td>@Html.DisplayFor(modelItem => item.Funcionario.Apellido)</td>
+                                <td>
+                                    <div class="d-flex justify-content-between" style="min-width: 120px;">
+                                        <a asp-action="Edit" asp-route-id="@item.SolicitudID" class="btn btn-primary btn-sm mx-1" style="width: 32px;">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <a asp-action="Details" asp-route-id="@item.SolicitudID" class="btn btn-info btn-sm mx-1" style="width: 32px;">
+                                            <i class="fas fa-info-circle"></i>
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@item.SolicitudID" class="btn btn-danger btn-sm mx-1" style="width: 32px;">
+                                            <i class="fas fa-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#solicitudesTable').DataTable({
+                language: {
+                    url: '//cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json'
+                }
+            });
+        });
+    </script>
+}

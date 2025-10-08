@@ -1,0 +1,67 @@
+﻿@model TrainingManager.Domain.Entities.Taller
+
+@{
+    ViewData["Title"] = "Editar Taller";
+}
+
+<div class="container-fluid px-4">
+    <h1 class="mt-4">Editar Taller</h1>
+    <div class="card mb-4">
+        <div class="card-header">
+            <i class="fas fa-edit me-1"></i>
+            Modificar Taller
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="TallerID" />
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="FuncionarioID" class="control-label">Funcionario</label>
+                            <select asp-for="FuncionarioID" class="form-select" asp-items="ViewBag.FuncionarioID"></select>
+                            <span asp-validation-for="FuncionarioID" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="CapacitadorID" class="control-label">Capacitador</label>
+                            <select asp-for="CapacitadorID" class="form-select" asp-items="ViewBag.CapacitadorID"></select>
+                            <span asp-validation-for="CapacitadorID" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="FechaCapacitacion" class="control-label">Fecha del Taller</label>
+                            <input asp-for="FechaCapacitacion" class="form-control" type="date" />
+                            <span asp-validation-for="FechaCapacitacion" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="Tema" class="control-label">Tema</label>
+                            <input asp-for="Tema" class="form-control" />
+                            <span asp-validation-for="Tema" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group mt-3">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Guardar
+                    </button>
+                    <a asp-action="Index" class="btn-modern btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Volver
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

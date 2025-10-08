@@ -1,0 +1,194 @@
+﻿@model Microsoft.AspNetCore.Identity.IdentityUser
+@{
+    ViewData["Title"] = "Iniciar Sesión";
+    Layout = "_Layout";
+}
+
+<div class="login-page">
+    <div class="login-container">
+        <div class="login-content">
+            <div class="login-avatar">
+                <img src="~/img/user-avatar.png" alt="Avatar" onerror="this.src='https://cdn.pixabay.com/photo/2016/08/08/09/17/avatar-1577909_1280.png'">
+            </div>
+            
+            <h2 class="login-title">Iniciar Sesión</h2>
+
+            <form id="account" method="post" asp-controller="Account" asp-action="Login" class="login-form">
+                <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+                
+                <div class="form-field">
+                    <label asp-for="Email">Correo Electrónico</label>
+                    <input asp-for="Email" class="input-control" autocomplete="username" placeholder="nombre@ejemplo.com" required />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                
+                <div class="form-field">
+                    <label asp-for="PasswordHash">Contraseña</label>
+                    <input asp-for="PasswordHash" class="input-control" type="password" autocomplete="current-password" placeholder="••••••••" required />
+                    <span asp-validation-for="PasswordHash" class="text-danger"></span>
+                </div>
+                
+                <p class="login-desc">
+                    Ingrese sus credenciales para acceder al sistema
+                </p>
+
+                <button type="submit" class="login-button">
+                    <i class="fas fa-sign-in-alt"></i> Iniciar sesión
+                </button>
+            </form>
+
+            <!--<div class="login-footer">
+                <a asp-action="Register" class="register-link">¿No tienes una cuenta? Regístrate</a>
+            </div>-->
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #f5f7fa;
+    }
+
+    .login-page {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 85vh;
+        padding: 20px;
+    }
+
+    .login-container {
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+    }
+
+    .login-content {
+        padding: 40px;
+        text-align: center;
+    }
+
+    .login-avatar {
+        margin-bottom: 20px;
+    }
+
+    .login-avatar img {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin: 0 auto;
+        display: block;
+    }
+
+    .login-title {
+        font-size: 24px;
+        color: #333;
+        margin-bottom: 30px;
+        font-weight: 600;
+    }
+
+    .login-desc {
+        color: #666;
+        margin: 20px 0 30px;
+        font-size: 14px;
+    }
+
+    .login-form {
+        text-align: left;
+    }
+
+    .form-field {
+        margin-bottom: 20px;
+    }
+
+    .form-field label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: #444;
+        font-size: 14px;
+    }
+
+    .input-control {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 16px;
+        transition: border-color 0.3s;
+        background: white;
+        box-sizing: border-box;
+    }
+
+    .input-control:focus {
+        border-color: var(--primary-color, #3498db);
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+    }
+
+    .login-button {
+        width: 100%;
+        padding: 12px;
+        background: var(--primary-color, #3498db);
+        background: linear-gradient(135deg, var(--primary-color, #3498db) 0%, var(--primary-dark, #2980b9) 100%);
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .login-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+    }
+
+    .login-button i {
+        margin-right: 8px;
+    }
+
+    .login-footer {
+        margin-top: 30px;
+    }
+
+    .register-link {
+        color: var(--primary-color, #3498db);
+        text-decoration: none;
+        font-size: 14px;
+        transition: color 0.3s;
+    }
+
+    .register-link:hover {
+        color: var(--primary-dark, #2980b9);
+    }
+
+    .text-danger {
+        color: #e74c3c;
+        font-size: 13px;
+        margin-top: 5px;
+        display: block;
+    }
+
+    .validation-summary {
+        color: #e74c3c;
+        background-color: rgba(231, 76, 60, 0.05);
+        padding: 10px;
+        border-radius: 5px;
+        margin-bottom: 20px;
+        font-size: 14px;
+    }
+</style>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

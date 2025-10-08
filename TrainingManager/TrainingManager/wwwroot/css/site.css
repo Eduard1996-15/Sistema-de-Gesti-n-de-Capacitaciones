@@ -1,0 +1,408 @@
+/* site.css - Archivo compartido */
+:root {
+    --primary-color: #3498db;
+    --primary-dark: #2980b9;
+    --accent-color: #2ecc71;
+    --background: #f8f9fa;
+    --card-bg: #ffffff;
+    --text-color: #333;
+    --text-light: #666;
+    --danger: #e74c3c;
+    --danger-dark: #c0392b;
+    --warning: #f39c12;
+    --success: #27ae60;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --border-radius: 8px;
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    padding: 30px;
+    margin-bottom: 30px;
+    transition: var(--transition);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+    .card:hover {
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    }
+
+.card-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: white;
+    padding: 20px 30px;
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+    margin: -30px -30px 30px;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+/* Nuevos estilos para botones modernos */
+.btn-modern {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    min-width: 120px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin: 5px;
+}
+
+    .btn-modern i {
+        margin-right: 8px;
+    }
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+}
+
+    .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 7px 20px rgba(52, 152, 219, 0.4);
+        color: white;
+    }
+
+.btn-success {
+    background: linear-gradient(135deg, var(--accent-color) 0%, var(--success) 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+}
+
+    .btn-success:hover {
+        background-color: #219653;
+        transform: translateY(-3px);
+        box-shadow: 0 7px 20px rgba(46, 204, 113, 0.4);
+        color: white;
+    }
+
+.btn-danger {
+    background: linear-gradient(135deg, var(--danger) 0%, var(--danger-dark) 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+}
+
+    .btn-danger:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 7px 20px rgba(231, 76, 60, 0.4);
+        color: white;
+    }
+
+.btn-secondary {
+    background: rgba(0, 0, 0, 0.05);
+    color: #333;
+}
+
+    .btn-secondary:hover {
+        background: rgba(0, 0, 0, 0.1);
+        color: #333;
+        transform: translateY(-2px);
+    }
+
+.btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+    min-width: auto;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Estilos anteriores */
+.form-group {
+    margin-bottom: 25px;
+    width: 100%;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: var(--border-radius);
+    border: 1px solid #ddd;
+    font-size: 16px;
+    transition: var(--transition);
+    box-sizing: border-box;
+    height: auto;
+    min-height: 46px;
+}
+
+    .form-control:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+    }
+
+/* Estilos específicos para selects */
+select.form-control, select[multiple].form-control {
+    min-height: 44px;
+    font-size: 1.1rem;
+    padding: 10px 12px;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.table-container {
+    overflow-x: auto;
+    margin: 20px 0;
+    width: 100%;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+    .data-table th {
+        background-color: var(--primary-color);
+        color: white;
+        padding: 15px;
+        text-align: left;
+        font-weight: 600;
+    }
+
+        .data-table th:first-child {
+            border-top-left-radius: var(--border-radius);
+        }
+
+        .data-table th:last-child {
+            border-top-right-radius: var(--border-radius);
+        }
+
+    .data-table td {
+        padding: 15px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .data-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .data-table tr:hover {
+        background-color: rgba(52, 152, 219, 0.05);
+    }
+
+.text-danger {
+    color: var(--danger);
+}
+
+.validation-summary {
+    color: var(--danger);
+    padding: 10px;
+    margin-bottom: 20px;
+    border-radius: var(--border-radius);
+    background-color: rgba(231, 76, 60, 0.1);
+}
+
+.action-link {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+    .action-link:hover {
+        color: var(--primary-dark);
+    }
+
+/* Estilos para formularios */
+form {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+/* Ajustes para los inputs en vistas */
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.col, .col-md-4, .col-md-6, .col-md-12 {
+    padding: 0 10px;
+    box-sizing: border-box;
+}
+
+.col {
+    flex: 1;
+}
+
+.col-md-4 {
+    flex: 0 0 33.333%;
+    max-width: 33.333%;
+}
+
+.col-md-6 {
+    flex: 0 0 50%;
+    max-width: 50%;
+}
+
+.col-md-12 {
+    flex: 0 0 100%;
+    max-width: 100%;
+}
+
+/* Estilo para indicadores de campos requeridos */
+.required-indicator::after {
+    content: "*";
+    color: var(--danger);
+    margin-left: 4px;
+}
+
+/* Ajustes para formularios modernos con tabs */
+.tabs-container {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.tab-pane {
+    padding: 15px 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.form-text {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-top: 5px;
+}
+
+/* Estilo para el formulario de login */
+.login-container {
+    max-width: 450px;
+    margin: 50px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.login-container .form-control {
+    margin-bottom: 20px;
+    padding: 15px;
+    font-size: 16px;
+}
+
+.login-container .btn-modern {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-header i {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    display: block;
+}
+
+/* Estilo para filtros en línea */
+.inline-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+    align-items: flex-end;
+}
+
+.inline-filters .form-group {
+    flex: 1 1 200px;
+    margin-bottom: 0;
+    min-width: 200px;
+}
+
+.inline-filters .btn-modern {
+    margin-top: 10px;
+}
+
+/* Media queries para responsividad */
+@media (max-width: 768px) {
+    .col-md-4, .col-md-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    
+    .row {
+        flex-direction: column;
+    }
+    
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .inline-filters {
+        flex-direction: column;
+    }
+    
+    .inline-filters .form-group {
+        width: 100%;
+    }
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.5s ease forwards;
+}

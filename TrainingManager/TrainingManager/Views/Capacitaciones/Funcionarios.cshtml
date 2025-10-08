@@ -1,0 +1,66 @@
+﻿@model IEnumerable<TrainingManager.Domain.Entities.Funcionario>
+@{
+    ViewData["Title"] = "Funcionarios de la Capacitación";
+    Layout = "_Layout";
+}
+<div class="container mt-4">
+    <h2 class="mb-3">Funcionarios de la capacitación @ViewBag.CapacitacionTitulo (ID: @ViewBag.CapacitacionID)</h2>
+    <a asp-action="Index" class="btn-modern btn-secondary mb-3"><i class="fas fa-arrow-left"></i> Volver</a>
+    @if (Model != null && Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered funcionarios-table">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Cédula</th>
+                        <th>Correo</th>
+                        <th>Dependencia</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var f in Model)
+                {
+                    <tr>
+                        <td>@f.Nombre  @f.Apellido</td>
+                        <td>@f.Cedula</td>
+                        <td>@f.CorreoElectronico</td>
+                        <td>@f.Dependencia</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">No hay funcionarios asignados a esta capacitación.</div>
+    }
+</div>
+
+<style>
+.funcionarios-table {
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(44,62,80,0.04);
+    border-radius: 8px;
+    overflow: hidden;
+}
+.funcionarios-table th, .funcionarios-table td {
+    border: 1px solid #e0e0e0;
+    padding: 0.75rem 1rem;
+    vertical-align: middle;
+    text-align: left;
+}
+.funcionarios-table thead th {
+    background: #f8f9fa;
+    font-weight: bold;
+    color: #2c3e50;
+}
+.funcionarios-table tbody tr:nth-child(even) {
+    background: #f4f6fa;
+}
+.funcionarios-table tbody tr:hover {
+    background: #eaf1fb;
+}
+</style>
+

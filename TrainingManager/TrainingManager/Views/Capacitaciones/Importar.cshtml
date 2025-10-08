@@ -1,0 +1,42 @@
+@{
+    Layout = null;
+}
+ 
+    <title>Importar Capacitaciones</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2rem; }
+        h2 { margin-bottom: 1rem; color: #2c3e50; }
+        .form-group { margin-bottom: 1rem; }
+        label { display: block; margin-bottom: 0.5rem; }
+        input[type="file"] { display: block; }
+        button { padding: 0.5rem 1rem; background: #007bff; color: white; border: none; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .message { margin-bottom: 1rem; padding: 0.75rem; border: 1px solid #c3e6cb; background: #d4edda; color: #155724; }
+        a { display: inline-block; margin-top: 1rem; color: #007bff; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+
+<body>
+    <h2>Importar Capacitaciones desde Excel</h2>
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="message">@TempData["SuccessMessage"]</div>
+    }
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="message" style="border-color:#f5c6cb; background:#f8d7da; color:#721c24;">
+            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <div>@error.ErrorMessage</div>
+            }
+        </div>
+    }
+    <form asp-action="Importar" method="post" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="excelFile">Seleccione archivo Excel (.xlsx o .xls):</label>
+            <input type="file" name="excelFile" id="excelFile" accept=".xlsx,.xls" />
+        </div>
+        <button type="submit">Cargar archivo</button>
+    </form>
+    <a asp-action="Index">Volver</a>
+</body>

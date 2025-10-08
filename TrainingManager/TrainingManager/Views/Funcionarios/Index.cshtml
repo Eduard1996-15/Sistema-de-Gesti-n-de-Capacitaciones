@@ -1,0 +1,302 @@
+﻿@model IEnumerable<TrainingManager.Domain.Entities.Funcionario>
+
+@{
+    ViewData["Title"] = "Funcionarios";//cargo dependencias
+    var dependencias = Model
+    .Select(f => (f.Dependencia ?? string.Empty).Trim())
+    .Where(d => !string.IsNullOrWhiteSpace(d))
+    .Distinct()
+    .OrderBy(d => d)
+    .ToList();
+
+}
+
+<div class="funcionarios-section animate-fade-in">
+    <div class="page-header">
+        <h2><i class="fas fa-users"></i> Gestión de Funcionarios</h2>
+        <p class="text-muted">Administre los funcionarios del sistema</p>
+    </div>
+
+    <div class="action-bar">
+        <a asp-action="Create" class="btn-modern btn-primary">
+            <i class="fas fa-plus"></i> Nuevo Funcionario
+        </a>
+        <a asp-action="Importarfuncionarios" class="btn-modern btn-primary">
+            <i class="fas fa-plus"></i> Carga Masiva
+        </a>
+        <!-- Botón de exportación a Excel -->
+        <button id="exportFullData" class="btn-modern btn-success mr-2">
+            <i class="fas fa-file-excel"></i> Exportar Datos Completos
+        </button>
+        <div class="search-bar">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="searchInput" class="search-input" placeholder="filtro general funcionario...">
+        </div>
+    </div>
+
+    <!-- Nuevos filtros -->
+    <div class="filter-section row mb-3">
+        <div class="col-md-2">
+            <select id="filterEnsinare" class="form-control">
+                <option value="">Tiene Ensinare</option>
+                <option value="SI">Sí</option>
+                <option value="NO">No</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select id="filterDependencia" class="form-control">
+                <option value="">Dependencia</option>
+                @foreach (var dependencia in dependencias)
+                {
+                    <option value="@dependencia">@dependencia</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select id="filterSAIL" class="form-control">
+                <option value="">SAIL</option>
+                <option value="SI">Con Usuario</option>
+                <option value="NO">Sin Usuario</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select id="filterI2" class="form-control">
+                <option value="">I2</option>
+                <option value="SI">Con Usuario</option>
+                <option value="NO">Sin Usuario</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select id="filterGuardian" class="form-control">
+                <option value="">Guardian</option>
+                <option value="SI">Con Usuario</option>
+                <option value="NO">Sin Usuario</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select id="filterEstadoSAIL" class="form-control">
+                <option value="">Estado SAIL</option>
+                <option value="Pendiente">Pendiente</option>
+                <option value="Completada">Completada</option>
+                <option value="Programada">Programada</option>
+                <option value="Cancelada">Cancelada</option>
+                <option value="En Curso">En Curso</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select id="filterEstadoI2" class="form-control">
+                <option value="">Estado I2</option>
+                <option value="Pendiente">Pendiente</option>
+                <option value="Completada">Completada</option>
+                <option value="Programada">Programada</option>
+                <option value="Cancelada">Cancelada</option>
+                <option value="En Curso">En Curso</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select id="filterEstadoGuardian" class="form-control">
+                <option value="">Estado Guardian</option>
+                <option value="Pendiente">Pendiente</option>
+                <option value="Completada">Completada</option>
+                <option value="Programada">Programada</option>
+                <option value="Cancelada">Cancelada</option>
+                <option value="En Curso">En Curso</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover table-striped" id="funcionariosTable">
+                    <thead>
+                        <tr>
+                            <th>@Html.DisplayNameFor(model => model.Cedula)</th>
+                            <th>@Html.DisplayNameFor(model => model.Nombre)</th>
+                            <th>@Html.DisplayNameFor(model => model.Apellido)</th>
+                            <th>@Html.DisplayNameFor(model => model.Jerarquia)</th>
+                            <th>@Html.DisplayNameFor(model => model.Dependencia)</th>
+                            <th>@Html.DisplayNameFor(model => model.CorreoElectronico)</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr class="funcionario-row"
+                                data-id=@item.FuncionarioID
+                                data-ensinare="@(item.TieneEnsinare ? "SI" : "NO")"
+                                data-dependencia="@item.Dependencia"
+                                data-sail="@(item.FechacreacionSAIL.HasValue ? "SI" : "NO")"
+                                data-sail-fecha="@(item.FechacreacionSAIL.HasValue ? item.FechacreacionSAIL.Value.ToString("yyyy-MM-dd") : "")"
+                                data-i2="@(item.FechacreacionI2.HasValue ? "SI" : "NO")"
+                                data-i2-fecha="@(item.FechacreacionI2.HasValue ? item.FechacreacionI2.Value.ToString("yyyy-MM-dd") : "")"
+                                data-guardian="@(item.FechacreacionGuardian.HasValue ? "SI" : "NO")"
+                                data-guardian-fecha="@(item.FechacreacionGuardian.HasValue ? item.FechacreacionGuardian.Value.ToString("yyyy-MM-dd") : "")"
+                                data-observaciones="@item.Observaciones"
+                                data-telefono="@item.Telefono"
+                                data-estado-sail="@item.EstadoCapacitacionSAIL"
+                                data-estado-i2="@item.EstadoCapacitacionI2"
+                                data-estado-guardian="@item.EstadoCapacitacionGuardian">
+
+                                <td>@Html.DisplayFor(modelItem => item.Cedula)</td>
+                                <td>@Html.DisplayFor(modelItem => item.Nombre)</td>
+                                <td>@Html.DisplayFor(modelItem => item.Apellido)</td>
+                                <td>@Html.DisplayFor(modelItem => item.Jerarquia)</td>
+                                <td>@Html.DisplayFor(modelItem => item.Dependencia)</td>
+                                <td>@Html.DisplayFor(modelItem => item.CorreoElectronico)</td>
+
+                                <td>
+                                    <div class="action-buttons">
+                                        <a asp-action="Edit" asp-route-id="@item.FuncionarioID" class="btn-modern btn-sm btn-primary" title="Editar">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <a asp-action="Details" asp-route-id="@item.FuncionarioID" class="btn-modern btn-sm btn-primary" title="Detalles">
+                                            <i class="fas fa-info-circle"></i>
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@item.FuncionarioID" class="btn-modern btn-sm btn-danger" title="Eliminar">
+                                            <i class="fas fa-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <!-- Agregar SheetJS CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.5/xlsx.full.min.js"></script>
+    <script>
+               $(document).ready(function() {
+            var table = $('#funcionariosTable').DataTable({
+                // Configuración anterior se mantiene igual
+            });
+
+            // Función de filtrado personalizado
+            function filterTable() {
+                const ensinareFilter = $('#filterEnsinare').val();
+                const dependenciaFilter = $('#filterDependencia').val();
+                const sailFilter = $('#filterSAIL').val();
+                const i2Filter = $('#filterI2').val();
+                const guardianFilter = $('#filterGuardian').val();
+                const estadoSAILFilter = $('#filterEstadoSAIL').val();
+                const estadoI2Filter = $('#filterEstadoI2').val();
+                const estadoGuardianFilter = $('#filterEstadoGuardian').val();
+
+                const searchText = $('#searchInput').val().toLowerCase();
+
+                table.rows().every(function() {
+                    const row = $(this.node());
+                    const matchEnsinare = !ensinareFilter || row.data('ensinare') === ensinareFilter;
+                    const matchDependencia = !dependenciaFilter || row.data('dependencia') === dependenciaFilter;
+                    const matchSAIL = !sailFilter || row.data('sail') === sailFilter;
+                    const matchI2 = !i2Filter || row.data('i2') === i2Filter;
+                    const matchGuardian = !guardianFilter || row.data('guardian') === guardianFilter;
+                    const matchSearch = !searchText || row.text().toLowerCase().includes(searchText) || row.data('observaciones').toLowerCase().includes(searchText);
+                    const matchEstadoSAIL = !estadoSAILFilter || row.data('estado-sail') === estadoSAILFilter;
+                    const matchEstadoI2 = !estadoI2Filter || row.data('estado-i2') === estadoI2Filter;
+                    const matchEstadoGuardian = !estadoGuardianFilter || row.data('estado-guardian') === estadoGuardianFilter;
+
+                    this.nodes().to$().toggle(
+                        matchEnsinare &&
+                        matchDependencia &&
+                        matchSAIL &&
+                        matchI2 &&
+                        matchGuardian &&
+                        matchEstadoSAIL &&
+                        matchEstadoI2 &&
+                        matchEstadoGuardian &&
+                        matchSearch
+                    );
+                });
+            }
+
+            // Eventos de filtrado
+            $('#filterEnsinare, #filterDependencia, #filterSAIL, #filterI2, #filterGuardian, #filterEstadoSAIL, #filterEstadoI2, #filterEstadoGuardian, #searchInput')
+                .on('change keyup', filterTable);
+
+            // Exportación personalizada con datos adicionales
+            $('#exportFullData').on('click', function() {
+                // Recopilar datos de los funcionarios filtrados
+                var fullData = [];
+
+                fullData.push([
+                    'Cédula', 'Nombre', 'Apellido', 'Jerarquía',
+                    'Dependencia', 'Correo Electrónico', 'Tiene Ensinare',
+                    'Fecha SAIL', 'Fecha I2', 'Fecha Guardian', 'Observaciones','Telefono'
+                ]);
+
+                // Obtener solo las filas visibles (filtradas)
+                table.rows(':visible').every(function() {
+                    const row = $(this.node());
+
+                     // Función para limpiar y escapar texto
+            function cleanText(text) {
+                // Eliminar apóstrofos y otros caracteres especiales
+                return text ? text.toString().replace(/'/g, '').trim() : '';
+            }
+
+                   fullData.push([
+                cleanText(row.find('td:eq(0)').text()), // Cédula
+                cleanText(row.find('td:eq(1)').text()), // Nombre
+                cleanText(row.find('td:eq(2)').text()), // Apellido
+                cleanText(row.find('td:eq(3)').text()), // Jerarquía
+                cleanText(row.find('td:eq(4)').text()), // Dependencia
+                cleanText(row.find('td:eq(5)').text()), // Correo Electrónico
+                cleanText(row.data('ensinare') || 'NO'), // Tiene Ensinare
+                cleanText(row.data('sail') === 'SI' ? row.data('sail-fecha') || 'Fecha no especificada' : 'Sin Usuario'), // Fecha SAIL
+                cleanText(row.data('i2') === 'SI' ? row.data('i2-fecha') || 'Fecha no especificada' : 'Sin Usuario'), // Fecha I2
+                cleanText(row.data('guardian') === 'SI' ? row.data('guardian-fecha') || 'Fecha no especificada' : 'Sin Usuario'), // Fecha Guardian
+                cleanText(row.data('observaciones') || 'Sin observaciones'), //Observaciones
+                cleanText(row.data('telefono') || 'Sin datos'), //Telefono
+            ]);
+        });
+
+                // Crear libro de trabajo
+                var wb = XLSX.utils.book_new();
+                var ws = XLSX.utils.aoa_to_sheet(fullData);
+
+                // Ajustar ancho de columnas
+                ws['!cols'] = [
+                    { wch: 15 }, // Cédula
+                    { wch: 20 }, // Nombre
+                    { wch: 20 }, // Apellido
+                    { wch: 15 }, // Jerarquía
+                    { wch: 20 }, // Dependencia
+                    { wch: 25 }, // Correo Electrónico
+                    { wch: 15 }, // Tiene Ensinare
+                    { wch: 15 }, // Fecha SAIL
+                    { wch: 15 }, // Fecha I2
+                    { wch: 15 }, // Fecha Guardian
+                    { wch: 30 }, // Observaciones
+                    { wch: 15 }  // Telefono
+                ];
+
+                // Agregar hoja de trabajo
+                XLSX.utils.book_append_sheet(wb, ws, 'Funcionarios');
+
+                // Generar y descargar archivo
+                XLSX.writeFile(wb, `Funcionarios_Filtrados_${new Date().toISOString().slice(0,10)}.xlsx`);
+            });
+        });
+
+    </script>
+}
+
+<style>
+    /* Estilos anteriores se mantienen igual */
+    .filter-section {
+        margin-bottom: 20px;
+    }
+
+        .filter-section select {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+</style>
